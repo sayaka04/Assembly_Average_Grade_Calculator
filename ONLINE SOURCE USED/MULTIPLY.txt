@@ -1,0 +1,11 @@
+MULTIPLY
+
+org 100h
+
+           
+mov ah,7
+mov bx,10
+
+mul bx  
+  
+ret

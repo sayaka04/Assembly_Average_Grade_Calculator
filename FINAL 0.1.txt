@@ -1,0 +1,344 @@
+include 'emu8086.inc'
+.model tiny  
+
+.data       
+
+msg    db 10,13,10,13," TOTAL AVERAGE GRADE CALCULATOR $"
+
+border1 db 10,13,"################################$"
+border2 db 10,13,"--------------------------------$" 
+
+msg1 db 10,13,10,13,"         Enter grade1: $"
+msg2 db 10,13,"         Enter grade2: $"
+msg3 db 10,13,"         Enter grade3: $"
+msg4 db 10,13,"         Enter grade4: $" 
+AVERAGE db 10,13,10,13,"TOTAL AVERAGE: $"
+
+continue db 10,13,10,13,"continue? Yes = 1, No = 2: $" 
+ExitApp DB 10,13,10,13,10,13,"               ***THANK YOU***$"
+
+.code   
+     
+start:
+        
+   ;Clear screen
+    mov ax, 3
+    int 10h     
+   
+   ;border
+    lea dx,border1
+    Mov ah,09
+    Int 21h
+    
+   ;H1
+    lea dx,msg
+    Mov ah,09
+    Int 21h 
+
+   ;border
+    lea dx,border2
+    Mov ah,09
+    Int 21h 
+    
+    
+      
+
+first:
+
+;print message
+    lea dx,msg1
+    Mov ah,09
+    Int 21h   
+
+;reset register values   
+    mov ax,0
+    mov bx,0
+    mov cx,0
+    mov dx,0
+    
+;take input
+    mov ah,1
+    Int 21h
+;subract para same value sa input for tens value
+    sub al,48
+;move sa dl para i secure sa kadyot then reset value sa ax to 0000
+    mov dl,al
+    mov ax,0
+;yon ani dapat para mugana ang multiplication
+    mov ah,dl
+    mov bx,10
+    mul bx 
+;na multiply na sa ten dayon balik sya sa dl para ma secure
+    mov dl,ah
+              
+;reset register values   
+    mov ax,0
+    mov bx,0
+    mov cx,0
+    
+;take input for ones value
+    mov ah,1
+    Int 21h
+;subract para same value sa input then add to tens value in dl
+    sub al,48                                                 
+    add dl,al         
+;move sa SI kay safe kaayo sya diha
+    mov si,dx  
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+second:
+
+;print message
+    lea dx,msg2
+    Mov ah,09
+    Int 21h   
+
+;reset register values   
+    mov ax,0
+    mov bx,0
+    mov cx,0
+    mov dx,0
+    
+;take input
+    mov ah,1
+    Int 21h
+;subract para same value sa input for tens value
+    sub al,48
+;move sa dl para i secure sa kadyot then reset value sa ax to 0000
+    mov dl,al
+    mov ax,0
+;yon ani dapat para mugana ang multiplication
+    mov ah,dl
+    mov bx,10
+    mul bx 
+;na multiply na sa ten dayon balik sya sa dl para ma secure
+    mov dl,ah
+              
+;reset register values   
+    mov ax,0
+    mov bx,0
+    mov cx,0
+    
+;take input for ones value
+    mov ah,1
+    Int 21h
+;subract para same value sa input then add to tens value in dl
+    sub al,48                                                 
+    add dl,al         
+;move sa SI kay safe kaayo sya diha
+    add si,dx 
+    
+    
+
+
+
+  
+third:
+
+;print message
+    lea dx,msg3
+    Mov ah,09
+    Int 21h   
+
+;reset register values   
+    mov ax,0
+    mov bx,0
+    mov cx,0
+    mov dx,0
+    
+;take input
+    mov ah,1
+    Int 21h
+;subract para same value sa input for tens value
+    sub al,48
+;move sa dl para i secure sa kadyot then reset value sa ax to 0000
+    mov dl,al
+    mov ax,0
+;yon ani dapat para mugana ang multiplication
+    mov ah,dl
+    mov bx,10
+    mul bx 
+;na multiply na sa ten dayon balik sya sa dl para ma secure
+    mov dl,ah
+              
+;reset register values   
+    mov ax,0
+    mov bx,0
+    mov cx,0
+    
+;take input for ones value
+    mov ah,1
+    Int 21h
+;subract para same value sa input then add to tens value in dl
+    sub al,48                                                 
+    add dl,al         
+;move sa SI kay safe kaayo sya diha
+    add si,dx
+    
+    
+    
+
+
+
+
+
+fourth:
+
+;print message
+    lea dx,msg4
+    Mov ah,09
+    Int 21h   
+
+;reset register values   
+    mov ax,0
+    mov bx,0
+    mov cx,0
+    mov dx,0
+    
+;take input
+    mov ah,1
+    Int 21h
+;subract para same value sa input for tens value
+    sub al,48
+;move sa dl para i secure sa kadyot then reset value sa ax to 0000
+    mov dl,al
+    mov ax,0
+;yon ani dapat para mugana ang multiplication
+    mov ah,dl
+    mov bx,10
+    mul bx 
+;na multiply na sa ten dayon balik sya sa dl para ma secure
+    mov dl,ah
+              
+;reset register values   
+    mov ax,0
+    mov bx,0
+    mov cx,0
+    
+;take input for ones value
+    mov ah,1
+    Int 21h
+;subract para same value sa input then add to tens value in dl
+    sub al,48                                                 
+    add dl,al         
+;move sa SI kay safe kaayo sya diha
+    add si,dx 
+    
+
+
+1stPhaseDone:
+    ;border
+        lea dx,border2
+        Mov ah,09
+        Int 21h
+
+
+
+2ndPhase_GetAverage: 
+
+    ;reset register values   
+    mov ax,0
+    mov bx,0
+    mov cx,0
+    mov dx,0
+    
+    ;get average sum/4
+    mov ax,si
+    mov bx,4
+    div bx 
+    
+    ;store result in DI
+    mov di,ax  
+    
+3rdPhase_GetASCII_valueOfNums:
+    ;reset register values   
+    mov ax,0
+    mov bx,0
+    mov cx,0
+    mov dx,0    
+    
+
+    
+    mov ax,di
+    mov bx,10
+    div bx   
+
+    mov bp,0
+    mov si,0
+
+    mov bp,ax
+    mov si,dx
+
+    ;para ni sya sa ascii ug ma print sya tama nga number       
+    add bp,48
+    add si,48         
+
+    mov ax,0
+    mov dx,0  
+
+    ;border
+        lea dx,AVERAGE
+        Mov ah,09
+        Int 21h
+       
+    mov ah, 2   ; Set AH to 2 (print character function)
+    mov dx, bp  ; Load DL with the ASCII value stored in BH
+    int 21h     ; Call the DOS interrupt 21h to print the character
+            
+            
+            
+    mov bh,41
+       
+    mov ah, 2   ; Set AH to 2 (print character function)
+    mov dx, si  ; Load DL with the ASCII value stored in BH
+    int 21h     ; Call the DOS interrupt 21h to print the character
+    
+     ;border
+        lea dx,border1
+        Mov ah,09
+        Int 21h    
+        
+        
+    DoAnother: 
+    
+    ;border
+    lea dx,continue
+    Mov ah,09
+    Int 21h
+    
+    MOV AH,1
+    INT 21H
+    MOV BH,AL
+    SUB BH,48
+    
+    CMP BH,1
+    JE start
+    
+     CMP BH,2
+    JE exit  
+    
+    
+               
+    Exit: 
+    
+    ;Clear screen
+    mov ax, 3
+    int 10h
+    
+    
+    ;border
+    lea dx,ExitApp
+    Mov ah,09
+    Int 21h
+    
+    
+   
+    

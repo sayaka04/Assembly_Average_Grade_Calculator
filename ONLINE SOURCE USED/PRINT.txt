@@ -1,0 +1,21 @@
+PRINTS FINAL
+
+org 100h
+       
+       
+mov bh,40
+       
+mov ah, 2   ; Set AH to 2 (print character function)
+mov dl, bh  ; Load DL with the ASCII value stored in BH
+int 21h     ; Call the DOS interrupt 21h to print the character
+            
+            
+            
+mov bh,41
+       
+mov ah, 2   ; Set AH to 2 (print character function)
+mov dl, bh  ; Load DL with the ASCII value stored in BH
+int 21h     ; Call the DOS interrupt 21h to print the character
+
+mov ah, 4Ch ; Set AH to 4Ch (exit program function)
+int 21h     ; Ca
